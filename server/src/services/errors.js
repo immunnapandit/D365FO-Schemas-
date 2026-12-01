@@ -89,11 +89,35 @@ export function normalizeApiError(status, body) {
     message = details.shift();
   }
 
-  return {
-    code,
-    message: message || `Request failed with HTTP ${status}`,
-    details: details.filter((d) => d && d !== message),
-  };
+  const final = message || `Request failed with HTTP ${status}`;
+  const out = details.filter((d) => d && d !== message);
+  const hint = d365Hint([final, ...out].join(' '));
+  if (hint) out.unshift(hint);
+  return { code, message: final, details: out };
+}
+
+/**
+ * What to do about the D365 F&O messages people meet most when they create records.
+ * Only adds a hint: the message of the system is always shown as it is.
+ */
+const D365_HINTS = [
+  [/Field '([^']+)' does not allow editing[\s\S]*does not match format|does not match format/i,
+    (m) => `What to do: this company gives ${m[1] ? `"${m[1]}"` : 'these'} numbers automatically. Leave that field empty and D365 fills it in.`],
+  [/Field '([^']+)' must be filled in/i,
+    (m) => `What to do: fill in "${m[1]}". This company does not give it automatically.`],
+  [/Inventory dimension (\w+) is mandatory/i,
+    (m) => `What to do: fill in the ${m[1].toLowerCase()} on the line (and the warehouse). The item's storage dimension group asks for it.`],
+  [/The record already exists/i, () => 'What to do: a record with this number exists already. Use another number.'],
+  [/(\w+) '([^']*)' does not exist|does not exist in (the )?(related )?table/i,
+    () => 'What to do: a value refers to something this company does not have (customer, item, group, site…). Check the value in D365 for this company (dataAreaId).'],
+];
+
+function d365Hint(text) {
+  for (const [re, make] of D365_HINTS) {
+    const m = text.match(re);
+    if (m) return make(m);
+  }
+  return undefined;
 }
 
 /* ---------------- sign-in (token) errors ---------------- */

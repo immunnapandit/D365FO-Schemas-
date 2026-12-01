@@ -145,3 +145,16 @@ test('the json filter turns pasted JSON into the body, and reports bad JSON', as
   assert.equal(resolveDeep('{{form.body | json}}', { form: { body: '' } }), undefined);
   assert.throws(() => resolveDeep('{{form.body | json}}', { form: { body: '{a:' } }), /not valid JSON/);
 });
+
+test('common D365 errors get a hint on what to do', async () => {
+  const { normalizeApiError } = await import('../src/services/errors.js');
+  const fo = (msg) => ({ error: { message: 'An error has occurred.', innererror: { message: msg } } });
+  const vendor = normalizeApiError(400, fo("Field validation failed on table of type 'VendVendorV2Entity' for the following fields: VendorAccountNumber. Infolog: Warning: Field 'Vendor account' does not allow editing.; Warning: Number EY-VEND-001 does not match format INMF-######.."));
+  assert.match(vendor.message, /does not allow editing/, 'the message of D365 is kept');
+  assert.match(vendor.details[0], /gives "Vendor account" numbers automatically\. Leave that field empty/);
+  const line = normalizeApiError(400, fo("Write failed for table row of type 'SalesOrderLineV2Entity'. Infolog: Warning: Inventory dimension Site is mandatory and must consequently be specified.; Error: Update has been cancelled.."));
+  assert.match(line.details[0], /fill in the site on the line \(and the warehouse\)/);
+  const cust = normalizeApiError(400, fo("Write failed for table row of type 'CustCustomerV3Entity'. Infolog: Warning: Field 'Customer account' must be filled in.; Warning: validateWrite failed on data source 'CustTable (CustTable)'."));
+  assert.match(cust.details[0], /fill in "Customer account"/);
+  assert.equal(normalizeApiError(400, { error: { message: 'Something else' } }).details.length, 0);
+});

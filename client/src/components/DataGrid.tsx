@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { downloadXlsx } from '../lib/xlsx'
 import Icon from './Icon'
+import { humanize } from '../lib/labels'
 
 /**
  * Records returned by an API (an OData list, an array), as a read-only grid: all columns, scroll sideways,
@@ -92,8 +93,8 @@ export default function DataGrid({ rows, total, more, fileName }: { rows: Row[];
               {columns.map((c) => (
                 <th key={c} scope="col" className={numeric.has(c) ? 'num' : undefined}
                   aria-sort={sort?.col === c ? (sort.desc ? 'descending' : 'ascending') : 'none'}>
-                  <button type="button" onClick={() => sortBy(c)} title={`Sort by ${c}`}>
-                    {c}
+                  <button type="button" onClick={() => sortBy(c)} title={`${c} · click to sort`}>
+                    {humanize(c)}
                     {sort?.col === c && <Icon name={sort.desc ? 'down' : 'up'} size={12} />}
                   </button>
                 </th>

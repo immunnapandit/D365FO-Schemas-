@@ -1,5 +1,6 @@
 import type { ODataCondition, ODataField, ODataList, ODataQueryInput } from '../lib/types'
 import Icon from './Icon'
+import { humanize } from '../lib/labels'
 
 /**
  * Filters of a list form on an OData entity (customers, vendors, sales orders…): field, condition and value per row,
@@ -67,7 +68,7 @@ export default function ListQuery({ odata, value, onChange, disabled }: {
     const f = fields.find((x) => !used.has(x.name)) ?? fields[0]
     if (f) set({ filters: [...value.filters, { field: f.name, op: OPS[typeOf(f)][0].op, value: '' }] })
   }
-  const title = (f?: ODataField) => f?.title || f?.name || ''
+  const title = (f?: ODataField) => f?.title || humanize(f?.name ?? '')
 
   return (
     <fieldset className="list-query" disabled={disabled}>
@@ -75,8 +76,8 @@ export default function ListQuery({ odata, value, onChange, disabled }: {
       <div className="lq-top">
         {odata.company && (
           <label className="lq-field">
-            <span>Company</span>
-            <input className="form-control" value={value.company ?? ''} placeholder="All companies you can see" maxLength={10}
+            <span>dataAreaId</span>
+            <input className="form-control" value={value.company ?? ''} placeholder="All companies" maxLength={10}
               onChange={(e) => set({ company: e.target.value })} />
           </label>
         )}

@@ -141,7 +141,7 @@ export const definitionSchema = {
                 },
               },
             },
-            company: { type: 'boolean', description: 'Show a Company box (dataAreaId, with cross-company=true)' },
+            company: { type: 'boolean', description: 'Show a dataAreaId box (with cross-company=true)' },
             defaultCompany: { type: 'string', maxLength: 10, description: 'Company filled in when the form opens' },
             filters: {
               type: 'array',

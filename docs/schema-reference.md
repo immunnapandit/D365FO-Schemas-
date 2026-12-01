@@ -176,7 +176,7 @@ To change a column width, set it on the list in uiSchema (pixels, by field path)
 ### List forms: find records with filters (OData)
 
 A GET form with `api.odata` shows a **Filters** box instead of fields: the user picks a field, a condition and a value
-(several filters are joined with *and*), a company, a sort and the number of rows, then **Load records**. The server
+(several filters are joined with *and*), a dataAreaId (company), a sort and the number of rows, then **Load records**. The server
 writes `$filter`, `$orderby`, `$top` and `$count` (and `cross-company=true` with a company). Only the listed fields can
 be filtered, and every value is written as a literal of its type, so nothing typed can change the query in another way.
 

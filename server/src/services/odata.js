@@ -94,7 +94,7 @@ export function buildODataQuery(odata, input = {}) {
   const query = {};
   if (odata.company && input.company !== undefined && String(input.company).trim()) {
     const company = String(input.company).trim();
-    if (!/^[A-Za-z0-9_-]{1,10}$/.test(company)) throw bad(`Company: "${company}" is not a company code.`);
+    if (!/^[A-Za-z0-9_-]{1,10}$/.test(company)) throw bad(`dataAreaId: "${company}" is not a company code.`);
     parts.unshift(`dataAreaId eq ${stringLiteral(company.toLowerCase())}`);
     query['cross-company'] = 'true';
   }

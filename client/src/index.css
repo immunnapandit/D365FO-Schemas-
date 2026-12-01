@@ -763,3 +763,17 @@ textarea.input.mono { white-space: pre; overflow-x: auto; }
 .ws-starter { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: 14px; cursor: pointer; }
 .ws-starter input { margin-top: 3px; }
 .ws-starter small { display: block; color: var(--ink-soft); font-size: 13px; margin-top: 2px; }
+/* the filters box keeps its own spacing inside forms (form fieldsets have none) */
+.page fieldset.list-query { padding: 6px 16px 16px; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.page fieldset.list-query > legend { float: left; width: 100%; padding: 10px 0 12px; margin: 0; border: 0; font-size: 14px; }
+.page fieldset.list-query > legend + * { clear: both; }
+@media (max-width: 640px) {
+  .lq-top { gap: 10px; }
+  .lq-field { min-width: 0; flex: 1 1 140px; }
+  .lq-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .lq-row .lq-and { display: none; }
+  .lq-row .form-control { min-width: 0; width: 100%; }
+  .lq-row > select:first-of-type { grid-column: 1 / 3; }
+  .lq-row > button { grid-column: 3; grid-row: 1; }
+  .lq-row > input, .lq-row > select:nth-of-type(3) { grid-column: 1 / -1; }
+}

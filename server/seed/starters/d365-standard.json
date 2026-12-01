@@ -121,7 +121,7 @@
         "properties": {
           "dataAreaId": {
             "type": "string",
-            "title": "Company",
+            "title": "dataAreaId",
             "default": "usmf",
             "minLength": 1,
             "maxLength": 4,
@@ -306,7 +306,7 @@
         "properties": {
           "dataAreaId": {
             "type": "string",
-            "title": "Company",
+            "title": "dataAreaId",
             "default": "usmf",
             "minLength": 1,
             "maxLength": 4,
@@ -474,7 +474,7 @@
         "properties": {
           "dataAreaId": {
             "type": "string",
-            "title": "Company",
+            "title": "dataAreaId",
             "default": "usmf",
             "minLength": 1,
             "maxLength": 4,
@@ -749,7 +749,7 @@
         "properties": {
           "dataAreaId": {
             "type": "string",
-            "title": "Company",
+            "title": "dataAreaId",
             "default": "usmf",
             "minLength": 1,
             "maxLength": 4,
@@ -816,11 +816,13 @@
                 },
                 "ShippingSiteId": {
                   "type": "string",
-                  "title": "Site"
+                  "title": "Site",
+                  "description": "Needed when the item tracks site (e.g. 1 in usmf)"
                 },
                 "ShippingWarehouseId": {
                   "type": "string",
-                  "title": "Warehouse"
+                  "title": "Warehouse",
+                  "description": "Needed when the item tracks warehouse (e.g. 11 in usmf)"
                 }
               }
             },

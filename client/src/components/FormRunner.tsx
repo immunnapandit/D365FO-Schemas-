@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Form from '@rjsf/core'
 import type { RJSFValidationError } from '@rjsf/utils'
 import { validator } from '../lib/validator'
@@ -12,6 +12,7 @@ import ErrorBoundary from './ErrorBoundary'
 import RunHistory from './RunHistory'
 import Icon from './Icon'
 import { formTemplates, withListOptions } from '../lib/form-templates'
+import { withTitles } from '../lib/labels'
 
 // Plain-language messages instead of the validator's wording
 function transformErrors(errors: RJSFValidationError[]) {
@@ -100,6 +101,9 @@ export default function FormRunner({ id, user, onEdit, onDuplicate, onMissing }:
     }
   }
 
+  // field names shown as words, lines' columns in a useful order (the data sent is unchanged)
+  const shown = useMemo(() => (def ? { schema: withTitles(def.formSchema), ui: withListOptions(def.uiSchema, def.formSchema) } : null), [def])
+
   function clear() {
     setFormData({})
     if (def?.api.odata) setQuery(emptyQuery(def.api.odata))
@@ -112,7 +116,6 @@ export default function FormRunner({ id, user, onEdit, onDuplicate, onMissing }:
 
   const authType = def.auth?.type ?? 'none'
   const hasFields = Object.keys((def.formSchema?.properties as object) ?? {}).length > 0
-  const listUi = withListOptions(def.uiSchema)
 
   return (
     <div className="page">
@@ -167,8 +170,8 @@ export default function FormRunner({ id, user, onEdit, onDuplicate, onMissing }:
             <ErrorBoundary resetKey={def.version}>
               <Form
                 key={`${id}-${def.version}-${resetKey}`}
-                schema={def.formSchema}
-                uiSchema={listUi}
+                schema={shown?.schema ?? def.formSchema}
+                uiSchema={shown?.ui}
                 validator={validator}
                 templates={formTemplates}
                 formData={formData}
